@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Oleh Balenko — Senior Backend &amp; AI Systems Engineer</title>
+  <meta name="description" content="Senior Backend &amp; AI Systems Engineer with 8+ years of experience in Python, AWS (ECS, S3, CloudWatch), high-volume forecasting pipelines, and production AI agent integrations." />
+  <meta property="og:title" content="Oleh Balenko — Senior Backend &amp; AI Systems Engineer" />
+  <meta property="og:description" content="8+ years building scalable Python backend systems, AWS cloud pipelines, and production AI agent integrations (Claude, MCP, Ollama)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="img.jpeg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23EA580C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (SWISS EDITORIAL + BRAUN TACTILE REFINEMENT)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-panel: #F3F4F6;
+      --bg-subtle: #F3F4F6;
+      --bg-nav: rgba(250, 250, 250, 0.9);
+
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+      --accent-border: rgba(234, 88, 12, 0.28);
+
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 8px 24px -6px rgba(17, 24, 39, 0.08);
+      --shadow-modal: 0 24px 64px -12px rgba(17, 24, 39, 0.25);
+    }
+
+    body.dark {
+      --bg-page: #0B0D10;
+      --bg-card: #14171C;
+      --bg-panel: #111419;
+      --bg-subtle: #1B2028;
+      --bg-nav: rgba(11, 13, 16, 0.9);
+
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+
+      --border: #262B34;
+      --border-strong: #374151;
+
+      --accent: #F97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-border: rgba(249, 115, 22, 0.35);
+
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+      --shadow-modal: 0 28px 72px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================================
+       3. STICKY TOP HEADER
+       ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-avatar {
+      width: 26px;
+      height: 26px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    body.dark .nav-avatar {
+      filter: brightness(0.94) contrast(1.03);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      filter: brightness(1.06);
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    /* =========================================================================
+       4. HERO SECTION & HR QUICK-SCAN STRIP
+       ========================================================================= */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-portrait-wrap {
+      flex-shrink: 0;
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      padding: 7px;
+      border-radius: 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-portrait-frame:hover {
+      border-color: var(--border-strong);
+    }
+
+    .hero-portrait {
+      display: block;
+      width: 216px;
+      height: 216px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      transition: filter 0.2s ease;
+    }
+
+    body.dark .hero-portrait {
+      filter: brightness(0.94) contrast(1.03);
+    }
+
+    body.dark .hero-portrait-frame:hover .hero-portrait {
+      filter: brightness(1) contrast(1.02);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 18px;
+    }
+
+    .status-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      margin: 10px 0 0;
+      font-size: clamp(17px, 2.2vw, 20px);
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-summary {
+      margin: 18px 0 0;
+      max-width: 760px;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .hero-summary strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .quick-scan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .quick-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .quick-value {
+      margin-top: 5px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .quick-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       5. SHARED SECTION STYLING
+       ========================================================================= */
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 80px;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* Segmented Toggle */
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================================
+       6. WORK EXPERIENCE SECTION
+       ========================================================================= */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .exp-role {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .exp-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exp-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .exp-bullets {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .exp-bullets li {
+      margin-bottom: 6px;
+    }
+
+    .exp-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .tech-depth-note {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .tech-depth-note strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    body.show-tech-depth .tech-depth-note {
+      display: block;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       7. HOW I WORK WITH AI (BRAUN MATTE TACTILE PANEL)
+       ========================================================================= */
+    .ai-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .ai-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ai-panel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .ai-intro {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 780px;
+    }
+
+    /* 3-Step Daily Loop */
+    .ai-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ai-step-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 24px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .ai-step-card h3 {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ai-step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Real-Task Switcher */
+    .task-switcher-block {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .task-switcher-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .task-switcher-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .task-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .task-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .task-pill-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .task-pill-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .task-readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .task-readout-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .task-readout-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .task-readout-label.me { color: var(--accent); }
+    .task-readout-label.ai { color: var(--green); }
+    .task-readout-label.out { color: var(--text-primary); }
+
+    .task-readout-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* What I Hand Off vs. What Stays With Me */
+    .split-block {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .split-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .split-card.ai-col { border-top: 3px solid var(--green); }
+    .split-card.me-col { border-top: 3px solid var(--accent); }
+
+    .split-card h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .split-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .split-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Single-line Enterprise-Safe AI Habits Footer Bar */
+    .safety-strip {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .safety-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .safety-check {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       8. PET PROJECTS, SKILLS & EDUCATION GRIDS
+       ========================================================================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .project-badge.accent {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .project-desc {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .skill-pill.highlight {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cred-card h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cred-item {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cred-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cred-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .cred-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      font-weight: 500;
+      transition: opacity 0.15s ease;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .print-contact {
+      display: none;
+    }
+
+    /* =========================================================================
+       9. FOOTER
+       ========================================================================= */
+    .footer {
+      padding: 36px 0 52px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-note {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+
+    /* =========================================================================
+       10. JD FIT CHECK MODAL & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-modal);
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .sample-chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sample-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .jd-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .jd-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .fit-result {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fit-result.show {
+      display: block;
+    }
+
+    .fit-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .fit-bar-track {
+      flex: 1;
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fit-bar-fill {
+      height: 100%;
+      background-color: var(--green);
+      transition: width 0.35s ease, background-color 0.25s ease;
+    }
+
+    .fit-note {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       11. RESPONSIVE BREAKPOINTS (SCREEN ONLY — NEVER COLLAPSE PRINT GRIDS)
+       ========================================================================= */
+    @media screen and (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-top { gap: 28px; }
+      .hero-portrait {
+        width: 176px;
+        height: 176px;
+      }
+      .quick-scan-grid { grid-template-columns: repeat(2, 1fr); }
+      .ai-steps-grid, .task-readout-grid, .split-grid, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 680px) {
+      .hero { padding: 36px 0 36px; }
+      .hero-top {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .hero-portrait-wrap {
+        order: -1;
+        justify-self: start;
+      }
+      .hero-portrait-frame {
+        padding: 5px;
+        border-radius: 16px;
+      }
+      .hero-portrait {
+        width: 112px;
+        height: 112px;
+        border-radius: 11px;
+      }
+    }
+
+    @media screen and (max-width: 540px) {
+      .container { padding: 0 16px; }
+      .quick-scan-grid { grid-template-columns: 1fr; }
+      .ai-panel { padding: 20px 16px; }
+      .hide-xs { display: none; }
+    }
+
+    /* =========================================================================
+       12. EXECUTIVE SWISS-EDITORIAL PRINT / PDF STYLESHEET (@media print)
+       ========================================================================= */
+    @page {
+      size: A4;
+      margin: 9.5mm 12mm;
+    }
+
+    @media print {
+      /* Force crisp light-editorial palette even when printed from Dark Mode */
+      :root, body, body.dark {
+        --bg-page: #FFFFFF;
+        --bg-card: #FFFFFF;
+        --bg-panel: #F8FAFC;
+        --bg-subtle: #F3F4F6;
+        --text-primary: #111827;
+        --text-secondary: #374151;
+        --text-muted: #6B7280;
+        --border: #E5E7EB;
+        --border-strong: #D1D5DB;
+        --accent: #EA580C;
+        --accent-soft: #FFF7ED;
+        --accent-border: #FDBA74;
+        --green: #059669;
+        --shadow-sm: none;
+        --shadow-md: none;
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 8.6pt !important;
+        line-height: 1.42 !important;
+      }
+
+      /* Hide interactive web chrome & redundant elements */
+      .navbar, .status-pill, .hero-actions, .segmented, .task-pills,
+      .task-switcher-block, .split-block, .ai-panel-pill, .section-desc,
+      .footer, .modal-backdrop, .toast, .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* --- PAGE 1: MASTHEAD HERO --- */
+      .hero {
+        padding: 0 0 11px !important;
+        border-bottom: 1.5px solid #111827 !important;
+      }
+
+      .hero-top {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        gap: 18px !important;
+        align-items: center !important;
+      }
+
+      .hero h1 {
+        font-size: 21pt !important;
+        line-height: 1.08 !important;
+        letter-spacing: -0.03em !important;
+        color: #111827 !important;
+      }
+
+      .hero-subtitle {
+        margin: 3px 0 0 !important;
+        font-size: 10pt !important;
+        font-weight: 600 !important;
+        color: #EA580C !important;
+      }
+
+      .print-contact {
+        display: flex !important;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0 5px;
+        margin-top: 6px;
+        font-family: var(--font-sans);
+        font-size: 7.4pt;
+        color: #374151 !important;
+        white-space: nowrap;
+      }
+
+      .print-contact a {
+        color: #111827 !important;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .print-contact .sep {
+        color: #9CA3AF !important;
+      }
+
+      .hero-summary {
+        margin: 8px 0 0 !important;
+        max-width: 100% !important;
+        font-size: 8.5pt !important;
+        line-height: 1.45 !important;
+        color: #374151 !important;
+      }
+
+      .hero-portrait-wrap {
+        order: 0 !important;
+      }
+
+      .hero-portrait-frame {
+        padding: 3px !important;
+        border-radius: 12px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #D1D5DB !important;
+      }
+
+      .hero-portrait {
+        width: 92px !important;
+        height: 92px !important;
+        border-radius: 9px !important;
+        border: none !important;
+        filter: none !important;
+      }
+
+      /* Sleek 4-column executive summary ribbon */
+      .quick-scan-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
+        margin-top: 11px !important;
+      }
+
+      .quick-card {
+        background: #F8FAFC !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 7px !important;
+        padding: 7px 9px !important;
+        break-inside: avoid;
+      }
+
+      .quick-label {
+        font-size: 6.5pt !important;
+        color: #6B7280 !important;
+      }
+
+      .quick-value {
+        margin-top: 2px !important;
+        font-size: 8.8pt !important;
+        color: #111827 !important;
+      }
+
+      .quick-sub {
+        margin-top: 2px !important;
+        font-size: 7.2pt !important;
+        line-height: 1.32 !important;
+        color: #4B5563 !important;
+      }
+
+      /* --- SECTIONS & TYPOGRAPHY --- */
+      .section {
+        padding: 12px 0 6px !important;
+        border-bottom: none !important;
+      }
+
+      .section-head {
+        margin-bottom: 8px !important;
+        padding-bottom: 4px !important;
+        border-bottom: 1px solid #E5E7EB !important;
+        break-after: avoid;
+      }
+
+      .section-kicker {
+        font-size: 6.8pt !important;
+        margin-bottom: 1px !important;
+        color: #EA580C !important;
+      }
+
+      .section-title {
+        font-size: 12.5pt !important;
+        letter-spacing: -0.02em !important;
+        color: #111827 !important;
+      }
+
+      /* --- WORK EXPERIENCE (CLEAN BORDERLESS EDITORIAL TIMELINE) --- */
+      .exp-list {
+        gap: 0 !important;
+      }
+
+      #experience .card {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid #E5E7EB !important;
+        border-radius: 0 !important;
+        padding: 9px 0 !important;
+        break-inside: avoid;
+      }
+
+      #experience .card:first-child {
+        padding-top: 4px !important;
+      }
+
+      #experience .card:last-child {
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+      }
+
+      .exp-role {
+        font-size: 9.8pt !important;
+        color: #111827 !important;
+      }
+
+      .exp-company {
+        color: #EA580C !important;
+      }
+
+      .exp-meta {
+        font-size: 7.6pt !important;
+        color: #6B7280 !important;
+      }
+
+      .exp-bullets {
+        margin: 5px 0 0 !important;
+        padding-left: 14px !important;
+        font-size: 8.4pt !important;
+        line-height: 1.4 !important;
+        color: #1F2937 !important;
+      }
+
+      .exp-bullets li {
+        margin-bottom: 2.5px !important;
+      }
+
+      .tech-depth-note {
+        display: block !important;
+        margin-top: 6px !important;
+        padding: 5px 9px !important;
+        border-radius: 4px !important;
+        background: #F8FAFC !important;
+        border-left: 2.5px solid #EA580C !important;
+        font-size: 7.7pt !important;
+        line-height: 1.38 !important;
+        color: #374151 !important;
+      }
+
+      .tech-depth-note strong {
+        display: inline !important;
+        font-size: 7pt !important;
+        color: #111827 !important;
+        margin-right: 6px !important;
+        margin-bottom: 0 !important;
+      }
+
+      .tag-row {
+        gap: 4px !important;
+        margin-top: 6px !important;
+      }
+
+      .tag {
+        font-size: 6.9pt !important;
+        padding: 1.5px 5.5px !important;
+        border-radius: 4px !important;
+        background: #F3F4F6 !important;
+        border: 1px solid #E5E7EB !important;
+        color: #374151 !important;
+      }
+
+      /* --- PAGE 2: AI SYSTEMS, PROJECTS, SKILLS & CREDENTIALS --- */
+      #ai-systems {
+        break-before: page;
+        padding: 0 0 2px !important;
+      }
+
+      #projects, #skills, #education {
+        padding: 7px 0 1px !important;
+      }
+
+      #projects .section-head,
+      #skills .section-head,
+      #education .section-head {
+        margin-bottom: 5px !important;
+        padding-bottom: 2.5px !important;
+      }
+
+      #ai-systems .section-title,
+      #projects .section-title,
+      #skills .section-title,
+      #education .section-title {
+        font-size: 10.5pt !important;
+      }
+
+      .ai-panel {
+        background: #F8FAFC !important;
+        border: 1px solid #E5E7EB !important;
+        border-top: 2.5px solid #EA580C !important;
+        border-radius: 7px !important;
+        padding: 8px 10px !important;
+        break-inside: avoid;
+      }
+
+      .ai-panel-head {
+        margin-bottom: 3px !important;
+      }
+
+      .ai-intro {
+        margin: 0 0 6px !important;
+        font-size: 7.5pt !important;
+        line-height: 1.34 !important;
+        color: #374151 !important;
+        max-width: 100% !important;
+      }
+
+      .ai-steps-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+      }
+
+      .ai-step-card {
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 6px !important;
+        padding: 5.5px 7.5px !important;
+        gap: 2.5px !important;
+        break-inside: avoid;
+      }
+
+      .step-num {
+        width: 19px !important;
+        height: 14px !important;
+        font-size: 6.2pt !important;
+        border-radius: 4px !important;
+      }
+
+      .ai-step-card h3 {
+        font-size: 7.8pt !important;
+        line-height: 1.2 !important;
+        color: #111827 !important;
+      }
+
+      .ai-step-card p {
+        font-size: 7pt !important;
+        line-height: 1.3 !important;
+        color: #374151 !important;
+      }
+
+      .safety-strip {
+        margin-top: 5.5px !important;
+        padding: 3.5px 7.5px !important;
+        border-radius: 5px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        gap: 0 6px !important;
+        font-size: 6.5pt !important;
+        white-space: nowrap;
+        color: #111827 !important;
+      }
+
+      /* 2-Column Grids for Projects, Skills, and Credentials */
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 7px !important;
+      }
+
+      .card {
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 6px !important;
+        padding: 6.5px 8.5px !important;
+        break-inside: avoid;
+      }
+
+      .project-badge {
+        font-size: 6.2pt !important;
+        padding: 1px 5px !important;
+        margin-bottom: 2.5px !important;
+        border-radius: 4px !important;
+      }
+
+      #projects .exp-role {
+        font-size: 8.8pt !important;
+      }
+
+      .project-desc {
+        margin: 2.5px 0 0 !important;
+        font-size: 7.25pt !important;
+        line-height: 1.32 !important;
+        color: #374151 !important;
+      }
+
+      #projects .tag-row {
+        margin-top: 4.5px !important;
+        gap: 3px !important;
+      }
+
+      #projects .tag {
+        font-size: 6.4pt !important;
+        padding: 1px 4.5px !important;
+      }
+
+      .skill-card h3, .cred-card h3 {
+        margin: 0 0 4px !important;
+        font-size: 8pt !important;
+        color: #111827 !important;
+      }
+
+      .cred-card h3[style] {
+        margin-top: 6px !important;
+      }
+
+      .skill-pills {
+        gap: 3px !important;
+      }
+
+      .skill-pill {
+        font-size: 6.65pt !important;
+        padding: 1px 4.8px !important;
+        border-radius: 3.5px !important;
+        background: #F3F4F6 !important;
+        border: 1px solid #E5E7EB !important;
+        color: #1F2937 !important;
+      }
+
+      .skill-pill.highlight {
+        background: #FFF7ED !important;
+        border-color: #FDBA74 !important;
+        color: #C2410C !important;
+      }
+
+      .cred-item {
+        padding-bottom: 3.5px !important;
+        margin-bottom: 3.5px !important;
+      }
+
+      .cred-title {
+        font-size: 7.7pt !important;
+        color: #111827 !important;
+      }
+
+      .cred-sub {
+        font-size: 6.8pt !important;
+        color: #4B5563 !important;
+        margin-top: 0.5px !important;
+        line-height: 1.25 !important;
+      }
+
+      .inline-link {
+        color: #EA580C !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <!-- 1. STICKY TOP HEADER -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="img.jpeg" alt="" aria-hidden="true" class="nav-avatar" width="26" height="26" decoding="async" />
+        <span>Oleh Balenko</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#experience">Experience</a>
+        <a href="#ai-systems">AI Systems</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn" onclick="openJdModal()">JD Fit Check</button>
+        <button class="btn btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn btn-primary hide-xs" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-pill-dot" aria-hidden="true"></span>
+            <span>Senior Backend &amp; AI Systems Engineer &bull; Lviv, Ukraine (Remote)</span>
+          </div>
+
+          <h1>Oleh Balenko</h1>
+          <p class="hero-subtitle">Python, AWS &amp; Production AI Systems Engineering</p>
+
+          <p class="hero-summary">
+            Senior Backend &amp; AI Systems Engineer with <strong>8+ years of experience</strong> architecting high-volume Python services, ML demand-forecasting data pipelines, and cloud-native APIs on <strong>AWS (ECS, S3, CloudWatch)</strong>. Combines deep distributed-systems fundamentals (<strong>PostgreSQL, MongoDB, Docker, asyncio/Celery</strong>) with production <strong>AI agent integrations, Claude, local Ollama models, and Model Context Protocol (MCP)</strong> tooling.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="copyEmail()">Copy Email</button>
+            <a class="btn" href="https://www.linkedin.com/in/oleh-balenko-059a97130/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+            <a class="btn" href="https://github.com/obalenko" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <button class="btn mono" style="font-size:12px;" onclick="copyCvJson()">Copy cv.json</button>
+            <button class="btn btn-accent" onclick="openJdModal()">JD Fit Check</button>
+          </div>
+
+          <div class="print-contact">
+            <a href="mailto:olbalenko@gmail.com">olbalenko@gmail.com</a>
+            <span class="sep">&bull;</span>
+            <a href="https://www.linkedin.com/in/oleh-balenko-059a97130/">linkedin.com/in/oleh-balenko-059a97130</a>
+            <span class="sep">&bull;</span>
+            <a href="https://github.com/obalenko">github.com/obalenko</a>
+            <span class="sep">&bull;</span>
+            <span>Lviv, Ukraine (Remote)</span>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-frame">
+            <img
+              src="img.jpeg"
+              alt="Portrait of Oleh Balenko, Senior Backend &amp; AI Systems Engineer"
+              class="hero-portrait"
+              width="600"
+              height="600"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column HR Quick-Scan Strip -->
+      <div class="quick-scan-grid">
+        <div class="quick-card">
+          <div class="quick-label">Experience</div>
+          <div class="quick-value">8+ Years</div>
+          <div class="quick-sub">Backend &amp; Systems (2018–Present)</div>
+        </div>
+        <div class="quick-card">
+          <div class="quick-label">Core Stack</div>
+          <div class="quick-value">Python &amp; AWS</div>
+          <div class="quick-sub">ECS, S3, FastAPI, MongoDB, Postgres, Docker</div>
+        </div>
+        <div class="quick-card">
+          <div class="quick-label">AI &amp; Credentials</div>
+          <div class="quick-value">AWS Certified Dev</div>
+          <div class="quick-sub">
+            <a class="inline-link" href="https://www.credly.com/badges/9d69e083-6766-4b6e-8fe4-780868d32cdb/linked_in?t=tducrg" target="_blank" rel="noopener noreferrer">Verified on Credly &#8599;</a> &bull; AI Agents, Claude, MCP, Ollama
+          </div>
+        </div>
+        <div class="quick-card">
+          <div class="quick-label">Status</div>
+          <div class="quick-value">Not Actively Looking</div>
+          <div class="quick-sub">Lviv, Ukraine (Remote) &bull; English C1 &bull; Ukrainian Native</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORK EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Career History</div>
+          <h2 class="section-title">Work Experience</h2>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Experience Detail Toggle">
+          <button id="exp-btn-summary" class="seg-btn active" onclick="setExpDepth(false)">Recruiter Summary</button>
+          <button id="exp-btn-depth" class="seg-btn" onclick="setExpDepth(true)">Technical Depth</button>
+        </div>
+      </div>
+
+      <div class="exp-list">
+        <!-- Role 1 -->
+        <article class="card">
+          <div class="exp-top">
+            <h3 class="exp-role">Senior Software Engineer &mdash; <span class="exp-company">Levi9 Technology Services</span></h3>
+            <span class="exp-meta">Apr 2023 – Present &bull; Lviv, Ukraine</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Architect and scale core <strong>Python</strong> and <strong>MongoDB</strong> backend services for an enterprise CPG <strong>Demand Forecasting</strong> platform powering S&amp;OP, Trade Promotion &amp; Pricing Planning, Revenue Growth Management (RGM), and Revenue Forecasting &amp; Tracking.</li>
+            <li>Engineer high-volume ML forecasting pipelines generating statistical baselines and promotion uplift over large <strong>Parquet datasets on AWS S3</strong>, backed by a high-throughput dynamic query engine for low-latency commercial analytics.</li>
+            <li>Design and integrate production <strong>AI agent backends</strong> and structured data/tool interfaces that enable domain AI assistants to query live forecasts and answer complex CPG planning questions accurately.</li>
+            <li>Operate containerized backend services and batch forecasting workloads across <strong>AWS (ECS, ECR, S3, CloudWatch, IAM, Lambda / Step Functions)</strong> and optimize CI/CD pipelines for reliable, continuous API delivery.</li>
+          </ul>
+          <div class="tech-depth-note">
+            <strong>Technical Depth</strong>
+            Containerized forecasting jobs and microservices on AWS ECS/ECR with Parquet datasets and model artifacts persisted in S3, observability via CloudWatch metrics/alarms, deterministic data-grounding APIs for enterprise AI agents, and automated CI/CD release gates.
+          </div>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">AWS ECS / ECR / S3</span>
+            <span class="tag">CloudWatch &amp; IAM</span>
+            <span class="tag">AI Agents &amp; LLMs</span>
+            <span class="tag">Parquet / ML Pipelines</span>
+            <span class="tag">Docker</span>
+            <span class="tag">CI/CD</span>
+          </div>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="card">
+          <div class="exp-top">
+            <h3 class="exp-role">Software Engineer &mdash; <span class="exp-company">Levi9 Technology Services</span></h3>
+            <span class="exp-meta">Sep 2020 – Apr 2023 &bull; Lviv, Ukraine</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Built and maintained production Python API microservices (<strong>FastAPI, Django, Flask</strong>) with modular domain logic and asynchronous background processing (<strong>Celery / asyncio</strong>).</li>
+            <li>Designed versioned <strong>RESTful API</strong> contracts, <strong>OpenAPI / Swagger</strong> specifications, and relational data models in <strong>PostgreSQL</strong> for multi-service client ecosystems.</li>
+            <li>Established automated test suites (<code class="mono" style="font-size:12.5px;">pytest</code>, <code class="mono" style="font-size:12.5px;">unittest</code>, mocking &amp; fixtures) and contributed actively to peer code reviews, architectural standards, and engineer mentoring.</li>
+          </ul>
+          <div class="tech-depth-note">
+            <strong>Technical Depth</strong>
+            Architected async Celery worker topologies and decoupled domain rules to accommodate shifting business requirements, enforcing contract testing, clean API boundaries, and predictable production observability.
+          </div>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Django</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Celery &amp; asyncio</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">OpenAPI / Swagger</span>
+            <span class="tag">pytest</span>
+          </div>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="card">
+          <div class="exp-top">
+            <h3 class="exp-role">Junior Software Engineer &mdash; <span class="exp-company">Astronics CSC</span></h3>
+            <span class="exp-meta">Dec 2018 – Sep 2020 &bull; Lviv, Ukraine</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Developed inflight entertainment (IFE) software components, focusing on <strong>IoT</strong> device communication and backend control solutions for civil aviation.</li>
+            <li>Built and maintained backend and device-level services in <strong>Linux / Unix</strong> environments adhering to strict civil aviation reliability and fault-tolerance standards.</li>
+          </ul>
+          <div class="tech-depth-note">
+            <strong>Technical Depth</strong>
+            Hands-on systems foundation in resource-constrained Linux and IoT environments—debugging device networking, service lifecycles, and deterministic failure recovery under aviation reliability constraints.
+          </div>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">IoT</span>
+            <span class="tag">Linux / Unix</span>
+            <span class="tag">Aviation Systems</span>
+            <span class="tag">Bash</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. AI SYSTEMS & ENGINEERING PRACTICE -->
+    <section id="ai-systems" class="section">
+      <div class="ai-panel">
+        <div class="ai-panel-head">
+          <div>
+            <div class="section-kicker">Applied AI &amp; Architecture</div>
+            <h2 class="section-title">AI Systems &amp; Engineering Practice</h2>
+          </div>
+          <span class="ai-panel-pill">Production AI Systems &bull; 8+ Yrs Backend</span>
+        </div>
+
+        <p class="ai-intro">
+          I build AI capabilities as first-class backend systems—not fragile prompt wrappers. Pairing 8+ years of Python, data-pipeline, and AWS cloud architecture with <strong>Claude, local Ollama models, and the Model Context Protocol (MCP)</strong>, I focus on deterministic data grounding, privacy-first inference, and production-grade reliability.
+        </p>
+
+        <!-- 3-Pillar Architecture Cards -->
+        <div class="ai-steps-grid">
+          <div class="ai-step-card">
+            <span class="step-num">01</span>
+            <h3>Agent-Ready Data &amp; API Backends</h3>
+            <p>
+              Architect structured APIs, Parquet/S3 query layers, and tool schemas that ground enterprise AI agents in live forecasting and domain datasets without hallucinated metrics.
+            </p>
+          </div>
+          <div class="ai-step-card">
+            <span class="step-num">02</span>
+            <h3>LLM Orchestration, MCP &amp; Local AI</h3>
+            <p>
+              Build workflows combining <strong>Claude</strong>, <strong>MCP</strong> tool integrations, and local <strong>Ollama</strong> models for sensitive workloads—selecting the right model and context boundary for every task.
+            </p>
+          </div>
+          <div class="ai-step-card">
+            <span class="step-num">03</span>
+            <h3>Production Ownership &amp; Guardrails</h3>
+            <p>
+              Every system ships with strict schema validation, automated <code class="mono" style="font-size:12px;">pytest</code> coverage, AWS IAM/CloudWatch observability, and full human ownership of architecture and security.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Real-Task Switcher -->
+        <div class="task-switcher-block">
+          <div class="task-switcher-head">
+            <span class="task-switcher-title">How I architect &amp; deliver across real scenarios</span>
+            <div class="task-pills" role="tablist" aria-label="Engineering Scenarios">
+              <button id="task-btn-agent" class="task-pill-btn active" role="tab" aria-selected="true" onclick="selectTask('agent')">Production AI Agent Backend</button>
+              <button id="task-btn-cloud" class="task-pill-btn" role="tab" aria-selected="false" onclick="selectTask('cloud')">AWS Forecasting &amp; API Pipeline</button>
+              <button id="task-btn-product" class="task-pill-btn" role="tab" aria-selected="false" onclick="selectTask('product')">Full-Stack Offline PWA (Vero)</button>
+            </div>
+          </div>
+
+          <div class="task-readout-grid" aria-live="polite">
+            <div class="task-readout-card">
+              <div class="task-readout-label me">System Architecture</div>
+              <p id="task-my-role"></p>
+            </div>
+            <div class="task-readout-card">
+              <div class="task-readout-label ai">AI &amp; Tooling Layer</div>
+              <p id="task-ai-role"></p>
+            </div>
+            <div class="task-readout-card">
+              <div class="task-readout-label out">Engineering Outcome</div>
+              <p id="task-outcome"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- What AI Accelerates vs. What Stays Deterministically Owned -->
+        <div class="split-block">
+          <div class="split-grid">
+            <div class="split-card ai-col">
+              <h4>Where I Apply AI Systems &amp; Acceleration</h4>
+              <ul class="split-list">
+                <li><span class="mono" style="color:var(--green);font-weight:700;">&rarr;</span><span>Domain AI agents answering forecasting &amp; analytics questions</span></li>
+                <li><span class="mono" style="color:var(--green);font-weight:700;">&rarr;</span><span>MCP tool servers, RAG retrieval, and structured LLM pipelines</span></li>
+                <li><span class="mono" style="color:var(--green);font-weight:700;">&rarr;</span><span>Local Ollama inference for privacy-sensitive workflows</span></li>
+                <li><span class="mono" style="color:var(--green);font-weight:700;">&rarr;</span><span>Rapid full-stack prototyping, scaffolding &amp; edge-case test expansion</span></li>
+              </ul>
+            </div>
+
+            <div class="split-card me-col">
+              <h4>100% Deterministic Engineering Ownership</h4>
+              <ul class="split-list">
+                <li><span class="mono" style="color:var(--accent);font-weight:700;">&check;</span><span>Distributed architecture, data contracts &amp; Parquet/DB modeling</span></li>
+                <li><span class="mono" style="color:var(--accent);font-weight:700;">&check;</span><span>AWS IAM boundaries, auth, security &amp; data-privacy controls</span></li>
+                <li><span class="mono" style="color:var(--accent);font-weight:700;">&check;</span><span>Async concurrency, query latency &amp; CloudWatch reliability</span></li>
+                <li><span class="mono" style="color:var(--accent);font-weight:700;">&check;</span><span>Code review rigor, deterministic guardrails &amp; production accountability</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Single-Line Enterprise-Safe AI Habits Bar -->
+        <div class="safety-strip">
+          <span class="safety-item"><span class="safety-check">&check;</span> Zero client secrets or PII in public model prompts</span>
+          <span class="safety-item"><span class="safety-check">&check;</span> Local Ollama runtime for confidential data</span>
+          <span class="safety-item"><span class="safety-check">&check;</span> Deterministic validation, tests &amp; review before merge</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SELECTED PROJECTS & INDEPENDENT BUILDS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Independent Builds</div>
+          <h2 class="section-title">Selected Projects &amp; Independent Builds</h2>
+          <p class="section-desc">
+            Self-initiated products designed and engineered end-to-end—combining solid backend architecture, offline-first synchronization, and rapid AI-accelerated delivery.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Kini -->
+        <article class="card project-card">
+          <div>
+            <span class="project-badge">Independent Build &bull; Backend Architecture</span>
+            <h3 class="exp-role">Kini</h3>
+            <p class="project-desc">
+              Specialized pet-tech Telegram bot and marketplace platform connecting pet owners with specialists. Designed the full Python backend architecture, asynchronous message handling, and multi-step conversation state management from scratch.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Async Architecture</span>
+            <span class="tag">Telegram Bot API</span>
+            <span class="tag">State Management</span>
+          </div>
+        </article>
+
+        <!-- Vero -->
+        <article class="card project-card">
+          <div>
+            <span class="project-badge accent">Independent Build &bull; Offline-First PWA</span>
+            <h3 class="exp-role">Vero</h3>
+            <p class="project-desc">
+              Offline-first personal finance PWA built to track personal capital, accounts, and debts in real time with live UAH/USD/EUR rates from the National Bank of Ukraine API. Engineered with reactive IndexedDB persistence (Dexie.js), Appwrite cloud BaaS with document-level security, two-way delta sync (<code class="mono" style="font-size:12px;">$updatedAt</code> &amp; soft deletes), custom SVG correlation charts, and GitHub CI/CD hosting.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">React 18</span>
+            <span class="tag">TypeScript 5</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">PWA / Workbox</span>
+            <span class="tag">IndexedDB (Dexie.js)</span>
+            <span class="tag">Appwrite BaaS</span>
+            <span class="tag">NBU FX API</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. SKILLS & TECH STACK -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Technical Capabilities</div>
+          <h2 class="section-title">Skills &amp; Tech Stack</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card skill-card">
+          <h3>Backend &amp; Distributed Systems</h3>
+          <div class="skill-pills">
+            <span class="skill-pill highlight">Python (Primary)</span>
+            <span class="skill-pill">FastAPI</span>
+            <span class="skill-pill">Django</span>
+            <span class="skill-pill">Flask</span>
+            <span class="skill-pill">asyncio &amp; Celery</span>
+            <span class="skill-pill">RESTful API Design</span>
+            <span class="skill-pill">OpenAPI / Swagger</span>
+            <span class="skill-pill">Pydantic</span>
+            <span class="skill-pill">High-Volume Data Pipelines</span>
+          </div>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Cloud, Data &amp; Infrastructure</h3>
+          <div class="skill-pills">
+            <span class="skill-pill highlight">AWS Certified Developer</span>
+            <span class="skill-pill">ECS &amp; ECR</span>
+            <span class="skill-pill">S3 &amp; Parquet</span>
+            <span class="skill-pill">CloudWatch &amp; IAM</span>
+            <span class="skill-pill">Lambda / Step Functions</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">CI/CD Pipelines</span>
+            <span class="skill-pill">Linux / Bash</span>
+          </div>
+        </div>
+
+        <div class="card skill-card">
+          <h3>AI &amp; LLM Systems</h3>
+          <div class="skill-pills">
+            <span class="skill-pill highlight">AI Agents &amp; Tool Calling</span>
+            <span class="skill-pill highlight">Model Context Protocol (MCP)</span>
+            <span class="skill-pill highlight">Claude (Anthropic)</span>
+            <span class="skill-pill highlight">Ollama (Local LLMs)</span>
+            <span class="skill-pill">RAG Architectures</span>
+            <span class="skill-pill">Multi-Agent Workflows</span>
+            <span class="skill-pill">Structured Outputs &amp; Guardrails</span>
+          </div>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Quality, Security &amp; Frontend (Secondary)</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">pytest &amp; unittest</span>
+            <span class="skill-pill">Mocking &amp; Contract Testing</span>
+            <span class="skill-pill">OAuth2 / JWT / RBAC</span>
+            <span class="skill-pill">Code Review &amp; Mentoring</span>
+            <span class="skill-pill">React 18 &amp; TypeScript</span>
+            <span class="skill-pill">PWA / IndexedDB (Dexie.js)</span>
+            <span class="skill-pill">Appwrite BaaS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CERTIFICATIONS, EDUCATION & LANGUAGES -->
+    <section id="education" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Credentials</div>
+          <h2 class="section-title">Certifications, Education &amp; Languages</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card cred-card">
+          <h3>Certifications</h3>
+          <div class="cred-item">
+            <div class="cred-title">
+              AWS Certified Developer &ndash; Associate
+            </div>
+            <div class="cred-sub mono" style="font-size:12px;">
+              Apr 2026 – Apr 2029 &bull; <a class="inline-link" href="https://www.credly.com/badges/9d69e083-6766-4b6e-8fe4-780868d32cdb/linked_in?t=tducrg" target="_blank" rel="noopener noreferrer">Verify on Credly &#8599;</a>
+            </div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">Mentoring vs Coaching</div>
+            <div class="cred-sub mono" style="font-size:12px;">Oct 2023 &bull; Engineering Leadership Program</div>
+          </div>
+
+          <h3 style="margin-top:24px;">Languages</h3>
+          <div class="cred-item">
+            <div class="cred-title">English &mdash; C1 Proficient</div>
+            <div class="cred-sub">Reading, Speaking, Writing</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">Ukrainian &mdash; Native</div>
+            <div class="cred-sub">Reading, Speaking, Writing</div>
+          </div>
+        </div>
+
+        <div class="card cred-card">
+          <h3>Education</h3>
+          <div class="cred-item">
+            <div class="cred-title">Master's in International Economics</div>
+            <div class="cred-sub">Lviv Polytechnic National University</div>
+            <div class="cred-sub mono" style="font-size:12px;">2024 – 2026 &bull; Lviv</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">Bachelor's in Computer Science</div>
+            <div class="cred-sub">Lviv Polytechnic National University</div>
+            <div class="cred-sub mono" style="font-size:12px;">2017 – 2020 &bull; Lviv</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">Computer Science Coursework (Transferred)</div>
+            <div class="cred-sub">Ukrainian Catholic University &rarr; transferred to Lviv Polytechnic</div>
+            <div class="cred-sub mono" style="font-size:12px;">2015 – 2017 &bull; Lviv</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="footer">
+      <div>
+        <div class="footer-title">Oleh Balenko &mdash; Senior Backend &amp; AI Systems Engineer</div>
+        <div class="footer-note">
+          <a class="inline-link mono" href="mailto:olbalenko@gmail.com">olbalenko@gmail.com</a>
+          <span>&bull;</span>
+          <a class="inline-link" href="https://www.linkedin.com/in/oleh-balenko-059a97130/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          <span>&bull;</span>
+          <a class="inline-link" href="https://github.com/obalenko" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <span>&bull;</span>
+          <a class="inline-link" href="https://www.credly.com/badges/9d69e083-6766-4b6e-8fe4-780868d32cdb/linked_in?t=tducrg" target="_blank" rel="noopener noreferrer">AWS Credly Badge &#8599;</a>
+        </div>
+      </div>
+      <div class="nav-actions no-print">
+        <button class="btn" onclick="copyEmail()">Copy Email</button>
+        <button class="btn mono" style="font-size:12px;" onclick="copyCvJson()">Copy cv.json</button>
+        <button class="btn btn-primary" onclick="window.print()">Print ATS PDF</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 9. INTERACTIVE JD FIT CHECK MODAL -->
+  <div id="jd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jd-modal-title" onclick="handleModalBackdrop(event)">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="jd-modal-title">JD Fit Check</h3>
+        <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="closeJdModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--text-secondary);">
+        Paste a Job Description below or try one of the sample roles to check real alignment with Oleh's backend, AWS, and AI profile.
+      </p>
+
+      <div class="sample-chips">
+        <button class="sample-chip" onclick="loadSampleJd('backend')">Senior Python / AWS Backend</button>
+        <button class="sample-chip" onclick="loadSampleJd('ai')">AI Backend / LLM Engineer</button>
+        <button class="sample-chip" onclick="loadSampleJd('frontend')">Frontend-Heavy React Lead</button>
+      </div>
+
+      <textarea id="jd-textarea" class="jd-textarea" placeholder="Paste job description requirements here..."></textarea>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+        <button class="btn btn-accent" onclick="analyzeJd()">Analyze Fit</button>
+      </div>
+
+      <div id="fit-result" class="fit-result">
+        <div class="fit-score-row">
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Match Estimate</div>
+            <div style="display:flex;align-items:baseline;gap:8px;">
+              <span id="fit-score" class="mono" style="font-size:26px;font-weight:700;color:var(--green);">0%</span>
+              <span id="fit-verdict" style="font-size:13px;font-weight:600;"></span>
+            </div>
+          </div>
+          <div class="fit-bar-track">
+            <div id="fit-bar" class="fit-bar-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <p id="fit-note" class="fit-note"></p>
+
+        <div style="margin-bottom:14px;">
+          <div class="mono" style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;margin-bottom:6px;">Strong Overlap</div>
+          <div id="fit-overlap" class="skill-pills"></div>
+        </div>
+
+        <div>
+          <div class="mono" style="font-size:11px;font-weight:600;color:var(--amber);text-transform:uppercase;margin-bottom:6px;">Honest Ramp-Up / Gaps</div>
+          <div id="fit-gaps" class="skill-pills"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CLEAN, SELF-CONTAINED JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    // 1. Structured JSON Resume (v1.0.0 compliant)
+    const CV_JSON = {
+      "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+      "basics": {
+        "name": "Oleh Balenko",
+        "label": "Senior Backend & AI Systems Engineer",
+        "image": "img.jpeg",
+        "email": "olbalenko@gmail.com",
+        "summary": "Senior Backend & AI Systems Engineer with 8+ years of experience architecting high-volume Python services, ML demand-forecasting data pipelines on AWS (ECS, S3, CloudWatch), and production AI agent integrations using Claude, Ollama, and MCP.",
+        "location": { "city": "Lviv", "countryCode": "UA", "region": "Ukraine (Remote)" },
+        "profiles": [
+          { "network": "LinkedIn", "username": "oleh-balenko-059a97130", "url": "https://www.linkedin.com/in/oleh-balenko-059a97130/" },
+          { "network": "GitHub", "username": "obalenko", "url": "https://github.com/obalenko" }
+        ]
+      },
+      "work": [
+        {
+          "name": "Levi9 Technology Services",
+          "position": "Senior Software Engineer",
+          "location": "Lviv, Ukraine",
+          "startDate": "2023-04",
+          "summary": "Core backend and AI systems engineer on an enterprise CPG Demand Forecasting platform powering S&OP, Trade Promotion & Pricing Planning, RGM, and Revenue Forecasting.",
+          "highlights": [
+            "Architect and scale Python & MongoDB backend services for enterprise CPG demand forecasting and revenue planning workflows.",
+            "Engineer high-volume ML forecasting pipelines (statistical baselines and promotion uplift) backed by Parquet datasets on AWS S3 and a fast dynamic query engine.",
+            "Build production AI agent backend integrations and structured data/tool interfaces enabling domain AI assistants to answer forecasting questions accurately.",
+            "Operate containerized services and batch jobs on AWS (ECS, ECR, S3, CloudWatch, IAM, Lambda/Step Functions) with optimized CI/CD pipelines."
+          ]
+        },
+        {
+          "name": "Levi9 Technology Services",
+          "position": "Software Engineer",
+          "location": "Lviv, Ukraine",
+          "startDate": "2020-09",
+          "endDate": "2023-04",
+          "summary": "Backend engineer building production Python microservices, asynchronous processing pipelines, and REST APIs.",
+          "highlights": [
+            "Developed and maintained Python API microservices (FastAPI, Django, Flask) with Celery/asyncio background processing.",
+            "Designed versioned RESTful API contracts, OpenAPI/Swagger documentation, and PostgreSQL data models.",
+            "Built automated pytest/unittest suites and contributed to code review standards and team mentoring."
+          ]
+        },
+        {
+          "name": "Astronics CSC",
+          "position": "Junior Software Engineer",
+          "location": "Lviv, Ukraine",
+          "startDate": "2018-12",
+          "endDate": "2020-09",
+          "summary": "Backend and IoT engineer working on civil aviation inflight entertainment systems.",
+          "highlights": [
+            "Developed inflight entertainment software components focusing on IoT device communication and control.",
+            "Built and maintained backend/device services on Linux/Unix environments under civil aviation reliability standards."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "name": "Kini",
+          "description": "Specialized pet-tech Telegram bot and marketplace platform connecting pet owners with specialists; built full Python async backend and state management from scratch.",
+          "keywords": ["Python", "Async Architecture", "Telegram Bot API", "State Management"]
+        },
+        {
+          "name": "Vero",
+          "description": "Offline-first personal finance PWA tracking personal capital, accounts, and debts with live NBU UAH/USD/EUR exchange rates, reactive IndexedDB persistence (Dexie.js), and two-way delta sync against Appwrite BaaS.",
+          "keywords": ["React 18", "TypeScript 5", "Tailwind CSS", "PWA / Workbox", "IndexedDB (Dexie.js)", "Appwrite", "NBU FX API"]
+        }
+      ],
+      "skills": [
+        { "name": "Backend & Distributed Systems", "keywords": ["Python", "FastAPI", "Django", "Flask", "asyncio", "Celery", "RESTful APIs", "OpenAPI / Swagger", "Pydantic", "High-Volume Data Pipelines"] },
+        { "name": "Cloud, Data & Infrastructure", "keywords": ["AWS", "ECS", "ECR", "S3", "Parquet", "CloudWatch", "IAM", "Lambda", "Step Functions", "PostgreSQL", "MongoDB", "Docker", "CI/CD", "Linux", "Bash"] },
+        { "name": "AI & LLM Systems", "keywords": ["AI Agents", "Tool Calling", "Model Context Protocol (MCP)", "Claude", "Ollama", "RAG Architectures", "Multi-Agent Workflows", "Structured Outputs"] },
+        { "name": "Quality, Security & Frontend (Secondary)", "keywords": ["pytest", "unittest", "Contract Testing", "OAuth2 / JWT / RBAC", "Mentoring", "React 18", "TypeScript", "PWA", "IndexedDB / Dexie.js", "Appwrite"] }
+      ],
+      "certificates": [
+        {
+          "name": "AWS Certified Developer – Associate",
+          "issuer": "Amazon Web Services (AWS)",
+          "date": "2026-04-21",
+          "url": "https://www.credly.com/badges/9d69e083-6766-4b6e-8fe4-780868d32cdb/linked_in?t=tducrg"
+        },
+        {
+          "name": "Mentoring vs Coaching",
+          "issuer": "Engineering Leadership Program",
+          "date": "2023-10-27"
+        }
+      ],
+      "education": [
+        { "institution": "Lviv Polytechnic National University", "studyType": "Master's", "area": "International Economics", "startDate": "2024", "endDate": "2026" },
+        { "institution": "Lviv Polytechnic National University", "studyType": "Bachelor's", "area": "Computer Science", "startDate": "2017", "endDate": "2020" },
+        { "institution": "Ukrainian Catholic University", "studyType": "Coursework (Transferred to Lviv Polytechnic)", "area": "Computer Science", "startDate": "2015", "endDate": "2017" }
+      ],
+      "languages": [
+        { "language": "English", "fluency": "C1 Proficient (Reading, Speaking, Writing)" },
+        { "language": "Ukrainian", "fluency": "Native" }
+      ]
+    };
+
+    // 2. Theme Toggle (Light Default + Dark Mode)
+    function updateThemeIcons(isDark) {
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark');
+      updateThemeIcons(isDark);
+      try { localStorage.setItem('oleh-cv-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    (function initTheme() {
+      try {
+        if (localStorage.getItem('oleh-cv-theme') === 'dark') {
+          document.body.classList.add('dark');
+          updateThemeIcons(true);
+        }
+      } catch (e) {}
+    })();
+
+    // 3. Experience Detail Toggle
+    function setExpDepth(showDepth) {
+      document.body.classList.toggle('show-tech-depth', showDepth);
+      document.getElementById('exp-btn-summary').classList.toggle('active', !showDepth);
+      document.getElementById('exp-btn-depth').classList.toggle('active', showDepth);
+    }
+
+    // 4. Interactive Real-Scenario Switcher
+    const AI_TASKS = {
+      agent: {
+        myRole: 'Design deterministic query APIs, Parquet/S3 data access contracts, tool schemas, and strict validation boundaries so domain agents operate on real enterprise forecasting data.',
+        aiRole: 'Wire LLM orchestration, MCP tool interfaces, and structured outputs so enterprise AI assistants can query baselines, promotion uplift, and commercial metrics reliably.',
+        outcome: 'Auditable, grounded answers over high-volume CPG forecasting datasets—zero fabricated numbers and clean separation between model reasoning and source-of-truth data.'
+      },
+      cloud: {
+        myRole: 'Architect Python/MongoDB/PostgreSQL services, async Celery workers, containerized AWS ECS jobs, S3 Parquet pipelines, IAM permissions, and CloudWatch alarms.',
+        aiRole: 'Use Claude and local Ollama models to accelerate Pydantic schemas, migration drafts, edge-case pytest fixtures, and rapid root-cause exploration in unfamiliar modules.',
+        outcome: 'Faster delivery from architectural design to CI/CD release while maintaining full test coverage, predictable query latency, and production accountability.'
+      },
+      product: {
+        myRole: 'Own full end-to-end architecture for Vero: offline-first IndexedDB (Dexie.js) schema, Appwrite document security, two-way delta sync ($updatedAt + soft deletes), and live NBU FX rates.',
+        aiRole: 'Accelerate React 18 / TypeScript 5 / Tailwind UI iterations, Workbox PWA precaching setup, iOS standalone metadata, and custom inline SVG correlation charts.',
+        outcome: 'A fast, reliable offline-first personal finance PWA deployed via GitHub CI/CD to Appwrite Sites—showing full product ownership from database sync to UI.'
+      }
+    };
+
+    function selectTask(key) {
+      const task = AI_TASKS[key];
+      if (!task) return;
+      document.getElementById('task-my-role').textContent = task.myRole;
+      document.getElementById('task-ai-role').textContent = task.aiRole;
+      document.getElementById('task-outcome').textContent = task.outcome;
+
+      ['agent', 'cloud', 'product'].forEach(function (k) {
+        const btn = document.getElementById('task-btn-' + k);
+        if (!btn) return;
+        const active = k === key;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    // 5. Toast & Modern Clipboard Helpers (with fallback)
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove('show');
+      }, 2400);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          function () { showToast(successMsg); },
+          function () { fallbackCopy(text, successMsg); }
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function copyEmail() {
+      copyText('olbalenko@gmail.com', 'Email copied: olbalenko@gmail.com');
+    }
+
+    function copyCvJson() {
+      copyText(JSON.stringify(CV_JSON, null, 2), 'Structured cv.json copied to clipboard');
+    }
+
+    // 6. JD Fit Check Modal
+    function openJdModal() {
+      document.getElementById('jd-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(function () {
+        document.getElementById('jd-textarea').focus();
+      }, 50);
+    }
+
+    function closeJdModal() {
+      document.getElementById('jd-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'jd-modal') closeJdModal();
+    }
+
+    const SAMPLE_JDS = {
+      backend: 'Senior Python / AWS Backend Engineer (Remote)\n- 6+ years building scalable Python APIs (FastAPI, Django, or Flask)\n- Strong MongoDB and PostgreSQL experience with high-volume data pipelines (Parquet / S3)\n- Production AWS experience (ECS, S3, CloudWatch, IAM, Lambda/Step Functions), Docker, CI/CD\n- Asynchronous task processing (Celery / asyncio) and automated pytest suites\n- Nice to have: Kubernetes, Terraform',
+      ai: 'Senior AI Systems / Backend Engineer\n- Strong Python & FastAPI backend engineering foundation for production AI products\n- Experience building LLM agent backends, tool calling, structured outputs, and MCP integrations\n- Hands-on with Claude / Anthropic or OpenAI APIs, RAG pipelines, and local models (Ollama)\n- Cloud deployment on AWS (ECS, S3, CloudWatch) with strict data-privacy guardrails\n- Bonus: PyTorch model pre-training',
+      frontend: 'Staff Frontend / Design Systems Lead\n- 6+ years leading complex React, TypeScript, and Next.js web applications\n- Deep ownership of CSS architecture, Figma design systems, WebGL animations, and Core Web Vitals\n- State management with Redux/Zustand and Playwright/Jest E2E testing\n- Close collaboration with backend API teams'
+    };
+
+    function loadSampleJd(key) {
+      document.getElementById('jd-textarea').value = SAMPLE_JDS[key];
+      analyzeJd();
+    }
+
+    function matchesPattern(text, patterns) {
+      return patterns.some(function (re) { return re.test(text); });
+    }
+
+    function analyzeJd() {
+      const text = document.getElementById('jd-textarea').value.trim();
+      if (!text) {
+        showToast('Paste a Job Description or click a sample first');
+        return;
+      }
+
+      const CORE = [
+        { name: 'Python', patterns: [/\bpython\b/i] },
+        { name: 'FastAPI / Pydantic', patterns: [/\bfastapi\b/i, /\bpydantic\b/i] },
+        { name: 'Django / Flask', patterns: [/\bdjango\b/i, /\bflask\b/i] },
+        { name: 'Async / Celery', patterns: [/\bcelery\b/i, /\basyncio\b/i, /\basync(hronous)?\b/i] },
+        { name: 'PostgreSQL / SQL', patterns: [/\bpostgres(ql)?\b/i, /\bsql\b/i] },
+        { name: 'MongoDB / NoSQL', patterns: [/\bmongodb?\b/i, /\bnosql\b/i] },
+        { name: 'AWS (ECS, S3, CloudWatch)', patterns: [/\baws\b/i, /\becs\b/i, /\bs3\b/i, /\bcloudwatch\b/i, /\blambda\b/i, /\bstep functions\b/i] },
+        { name: 'Data Pipelines / Parquet', patterns: [/\bparquet\b/i, /\bdata pipeline(s)?\b/i, /\bforecasting\b/i] },
+        { name: 'Docker & Containers', patterns: [/\bdocker\b/i, /\bcontainer(s|ized)?\b/i] },
+        { name: 'CI/CD Pipelines', patterns: [/\bci\s*\/\s*cd\b/i, /\bgithub actions\b/i, /\bgitlab ci\b/i] },
+        { name: 'REST / OpenAPI', patterns: [/\brest(ful)?\b/i, /\bswagger\b/i, /\bopenapi\b/i] },
+        { name: 'pytest / Automated Testing', patterns: [/\bpytest\b/i, /\bunittest\b/i] },
+        { name: 'AI Agents & LLMs', patterns: [/\bllm(s)?\b/i, /\bai agent(s)?\b/i, /\bagentic\b/i, /\btool calling\b/i, /\bstructured output(s)?\b/i, /\banthropic\b/i, /\bopenai\b/i] },
+        { name: 'Claude / Local LLMs (Ollama)', patterns: [/\bclaude\b/i, /\bollama\b/i, /\blocal (llm|model)s?\b/i] },
+        { name: 'MCP (Model Context Protocol)', patterns: [/\bmcp\b/i, /\bmodel context protocol\b/i] },
+        { name: 'RAG Architectures', patterns: [/\brag\b/i, /\bretrieval[- ]augmented\b/i] },
+        { name: 'React / TypeScript (Secondary)', patterns: [/\bindexeddb\b/i, /\bpwa\b/i, /\bappwrite\b/i] }
+      ];
+
+      const GAPS = [
+        { name: 'Frontend-Heavy React / Next.js Lead', patterns: [/\bnext\.?js\b/i, /\bfigma\b/i, /\bcss architecture\b/i, /\bwebgl\b/i, /\bdesign system(s)?\b/i], weight: 24 },
+        { name: 'Redux / Zustand / Playwright', patterns: [/\bredux\b/i, /\bzustand\b/i, /\bplaywright\b/i], weight: 14 },
+        { name: 'Kubernetes / Terraform (Ramp-up)', patterns: [/\bkubernetes\b/i, /\bk8s\b/i, /\bterraform\b/i], weight: 6 },
+        { name: 'PyTorch Model Pre-Training (Applied AI focus)', patterns: [/\bpytorch\b/i, /\bmodel (pre-?)?training\b/i, /\bfine-?tuning\b/i], weight: 8 },
+        { name: 'Go / Rust / Java (Non-primary)', patterns: [/\bgolang\b/i, /\brust\b/i, /\bjava\b/i], weight: 10 }
+      ];
+
+      const matched = CORE.filter(function (c) {
+        return matchesPattern(text, c.patterns);
+      }).map(function (c) { return c.name; });
+
+      const gaps = GAPS.filter(function (g) {
+        return matchesPattern(text, g.patterns);
+      });
+
+      const isFrontendHeavy = gaps.some(function (g) { return g.name.indexOf('Frontend-Heavy') !== -1; }) && matched.length <= 2;
+
+      let score;
+      let verdict;
+      let note;
+      let barColor;
+
+      if (isFrontendHeavy) {
+        score = Math.max(25, Math.min(38, 26 + matched.length * 4));
+        verdict = 'Low Fit (Backend & AI Specialist)';
+        note = 'Oleh is a Senior Backend & AI Systems Engineer—not a dedicated Frontend/Design Systems Lead. While he ships React 18 / TypeScript PWAs end-to-end (like Vero), his core strength is Python, AWS, and AI backend architecture.';
+        barColor = 'var(--amber)';
+      } else if (matched.length === 0) {
+        score = 38;
+        verdict = 'Unclear / Low Overlap';
+        note = 'Few core backend, AWS, or AI keywords were detected in this text. Try pasting the technical requirements section for a clearer match.';
+        barColor = 'var(--amber)';
+      } else {
+        const penalty = gaps.reduce(function (acc, g) { return acc + g.weight; }, 0);
+        score = Math.max(48, Math.min(96, 60 + matched.length * 5 - Math.round(penalty * 0.5)));
+        verdict = score >= 85 ? 'Strong Direct Fit' : score >= 70 ? 'Good Fit' : 'Partial Fit';
+        note = score >= 85
+          ? 'Strong alignment with Oleh\'s 8+ years of Python backend architecture, AWS Certified Developer (ECS/S3/CloudWatch) background, and production AI agent / MCP engineering.'
+          : 'Solid backend & cloud foundation with a few specific tools or domain areas to align on during a technical conversation.';
+        barColor = score >= 70 ? 'var(--green)' : 'var(--amber)';
+      }
+
+      document.getElementById('fit-score').textContent = score + '%';
+      document.getElementById('fit-score').style.color = barColor;
+      document.getElementById('fit-verdict').textContent = verdict;
+      document.getElementById('fit-bar').style.width = score + '%';
+      document.getElementById('fit-bar').style.backgroundColor = barColor;
+      document.getElementById('fit-note').textContent = note;
+
+      document.getElementById('fit-overlap').innerHTML = matched.length
+        ? matched.map(function (m) {
+            return '<span class="skill-pill" style="background:var(--green-soft);color:var(--green);border-color:transparent;">' + m + '</span>';
+          }).join('')
+        : '<span class="skill-pill">Limited direct backend overlap detected</span>';
+
+      document.getElementById('fit-gaps').innerHTML = gaps.length
+        ? gaps.map(function (g) {
+            return '<span class="skill-pill" style="background:var(--amber-soft);color:var(--amber);border-color:transparent;">' + g.name + '</span>';
+          }).join('')
+        : '<span class="skill-pill">None flagged — direct stack alignment</span>';
+
+      document.getElementById('fit-result').classList.add('show');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeJdModal();
+    });
+
+    // Initialize default interactive state
+    window.addEventListener('DOMContentLoaded', function () {
+      selectTask('agent');
+    });
+  </script>
+</body>
+</html>

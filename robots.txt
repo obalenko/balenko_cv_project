@@ -1,0 +1,51 @@
+# Search engines (Google, Bing, etc.) are intentionally allowed to fetch HTML
+# so they can read and honor the <meta name="robots" content="noindex, ..."> tag.
+# Blocking them with "Disallow: /" prevents them from seeing "noindex" and can
+# leave bare URLs indexed if linked externally.
+
+# Block Google Images from indexing portrait assets
+User-agent: Googlebot-Image
+Disallow: /
+
+# Block AI search & training crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
